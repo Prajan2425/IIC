@@ -4,7 +4,7 @@ import validate from "../middlewares/validator.js";
 import { uploadIdDocument } from "../middlewares/upload.js";
 import * as s from "../libs/schemas/index.js";
 
-const router = express.Router();
+const router = express.Router(); //Register routes
 router.post("/register", uploadIdDocument, validate(s.register), c.register);
 router.post("/login", validate(s.login), c.login);
 router.post("/logout", c.logout);
