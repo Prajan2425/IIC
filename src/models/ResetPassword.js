@@ -7,7 +7,7 @@ const resetPasswordSchema = new mongoose.Schema({
         required: [true, "User Id is required."],
         index: true,
     },
-    // Only a hash of the emailed token is stored, so a DB leak does not expose usable links.
+   
     tokenHash: {
         type: String,
         required: [true, "Reset password token is required."],
@@ -19,9 +19,9 @@ const resetPasswordSchema = new mongoose.Schema({
     },
     expiresAt: {
         type: Date,
-        default: () => new Date(Date.now() + 60 * 60 * 1000), // 1 hour, evaluated per document
+        default: () => new Date(Date.now() + 60 * 60 * 1000), 
         immutable: true,
-        index: { expires: 0 }, // MongoDB removes the document once expired
+        index: { expires: 0 }, 
     },
     isUsed: {
         type: Boolean,
