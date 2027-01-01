@@ -40,6 +40,14 @@ app.get("/", (req, res) => {
     res.json({ status: "OK", version: "1.0.0" });
 });
 
+app.get("/api/health", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Backend is running successfully",
+        timestamp: new Date()
+    });
+});
+
 // On serverless platforms there is no startup phase, so connect lazily (cached).
 if (isServerless) {
     app.use(async (req, res, next) => {
